@@ -1,0 +1,31 @@
+{
+  "name": "live-overlay",
+  "productName": "Live Overlay",
+  "version": "0.1.0",
+  "description": "Live Overlay - cong cu hieu ung va widget overlay cho TikTok LIVE, chay offline, mien phi",
+  "main": "electron/main.js",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "electron .",
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/run-tests.mjs",
+    "dist": "node scripts/make-icon.mjs && node scripts/gen-licenses.mjs && node scripts/prepare-bar.mjs && vite build && node scripts/dist.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "electron-updater": "^6.8.11",
+    "miniplex": "^2.0.0",
+    "three": "^0.188.0",
+    "tiktok-live-connector": "^2.6.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "vite": "^8.4.5"
+  },
+  "repoUrl": "https://github.com/duytrinhdevops/live-overlay"
+}

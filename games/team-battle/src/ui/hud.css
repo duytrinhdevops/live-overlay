@@ -1,0 +1,185 @@
+/* HUD V2 phủ khung 9:16 (thiết kế 540x960); vị trí dùng %, cỡ chữ rem co theo vw/vh. */
+.hud {
+  position: absolute; inset: 0; z-index: 20; overflow: hidden; pointer-events: none;
+  box-sizing: border-box; color: #fff;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 1.45vh; font-size: min(2.6vw, 1.46vh); line-height: 1.2;
+  text-shadow: 0 0.12rem 0.35rem rgba(0,0,0,.9), 0 0 0.12rem rgba(0,0,0,.85);
+  user-select: none; -webkit-user-select: none;
+}
+.hud *, .hud *::before, .hud *::after { box-sizing: border-box; }
+/* Dải trạng thái nhỏ ngay dưới thanh trên. */
+.hud__status {
+  position: absolute; top: 9.5%; left: 50%; transform: translateX(-50%); max-width: 80%;
+  padding: 0.2rem 0.75rem; border-radius: 999px; border: 1px solid rgba(242,182,48,.42);
+  background: rgba(10,14,28,.62); box-shadow: 0 0.2rem 0.5rem rgba(0,0,0,.35);
+  color: #eafcff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hud__status:empty { display: none; }
+/* Thanh trên cùng: phe đỏ | bảng vàng giữa | phe xanh. */
+.hud__top {
+  position: absolute; top: 1.2%; left: 2%; right: 2%;
+  display: grid; grid-template-columns: minmax(0,1fr) 21% minmax(0,1fr);
+  align-items: start; gap: 2%;
+}
+.hud__team {
+  display: flex; align-items: center; gap: 0.35rem; min-width: 0; padding: 0.4rem 0.45rem;
+  border-radius: 14px; border: 2px solid #fe2c55; background: rgba(10,14,28,.62);
+  box-shadow: 0 0.25rem 0.8rem rgba(0,0,0,.35), inset 0 0 0.7rem rgba(254,44,85,.12);
+}
+.hud__team--blue {
+  flex-direction: row-reverse; border-color: #25f4ee;
+  box-shadow: 0 0.25rem 0.8rem rgba(0,0,0,.35), inset 0 0 0.7rem rgba(37,244,238,.12);
+}
+.hud__badge { flex: 0 0 13%; width: 13%; aspect-ratio: 1 / 1; height: auto; filter: drop-shadow(0 0.1rem 0.2rem rgba(0,0,0,.5)); }
+.hud__teaminfo { display: flex; flex-direction: column; align-items: flex-start; gap: 0.12rem; flex: 1; min-width: 0; }
+.hud__team--blue .hud__teaminfo { align-items: flex-end; text-align: right; }
+.hud__teamname { color: #fe2c55; font-size: 1.05rem; font-weight: 900; letter-spacing: 0.02em; white-space: nowrap; }
+.hud__team--blue .hud__teamname { color: #25f4ee; }
+.hud__troops { color: rgba(255,255,255,.9); font-size: 0.76rem; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hud__hpbar {
+  width: 100%; height: 1.3vh; min-height: 0.55rem; border-radius: 999px; overflow: hidden;
+  background: rgba(0,0,0,.55); box-shadow: inset 0 0 0 1px rgba(0,0,0,.5);
+}
+.hud__hpfill {
+  height: 100%; border-radius: inherit; transition: width 0.2s linear;
+  background: linear-gradient(180deg, rgba(255,255,255,.35) 50%, rgba(255,255,255,0) 50%), linear-gradient(90deg, #9b1233 0%, #fe2c55 55%, #ff7a93 100%);
+}
+.hud__team--blue .hud__hpfill {
+  background: linear-gradient(180deg, rgba(255,255,255,.35) 50%, rgba(255,255,255,0) 50%), linear-gradient(90deg, #0f8fa0 0%, #25f4ee 55%, #9ffcf8 100%);
+}
+.hud__hptext { align-self: flex-start; color: rgba(255,255,255,.85); font-size: 0.64rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hud__team--blue .hud__hptext { align-self: flex-end; }
+/* Bảng tròn vàng ở giữa: vương miện nhô lên trên. */
+.hud__center {
+  position: relative; align-self: start; margin-top: 0.85rem; width: 100%; aspect-ratio: 1 / 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 0.5rem;
+  border-radius: 50%; border: 3px solid #f2b630; background: rgba(10,14,28,.72);
+  box-shadow: 0 0.3rem 0.9rem rgba(0,0,0,.4), inset 0 0 0.8rem rgba(242,182,48,.2);
+}
+.hud__crown { position: absolute; top: -24%; left: 50%; width: 46%; height: auto; transform: translateX(-50%); filter: drop-shadow(0 0.1rem 0.22rem rgba(0,0,0,.55)); }
+.hud__round { color: #ffe9a8; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; }
+.hud__score {
+  display: flex; align-items: baseline; justify-content: center; gap: 0.2rem;
+  font-size: 1.45rem; font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums;
+}
+.hud__score-red { color: #fe2c55; }
+.hud__score-blue { color: #25f4ee; }
+/* Bảng top 10 bên trái. */
+.hud__board {
+  position: absolute; top: 44%; left: 2%; width: 30%; max-height: 28%; overflow: hidden;
+  padding: 0.28rem 0.38rem 0.32rem; border-radius: 12px; border: 1px solid rgba(242,182,48,.62);
+  background: rgba(10,14,28,.62); box-shadow: 0 0.25rem 0.8rem rgba(0,0,0,.35), inset 0 0 0.6rem rgba(242,182,48,.1);
+}
+.hud__board-title {
+  display: flex; align-items: center; gap: 0.22rem; margin-bottom: 0.16rem; color: #ffd966;
+  font-size: 0.72rem; font-weight: 900; letter-spacing: 0.01em; line-height: 1.2; white-space: nowrap;
+}
+.hud__board-title svg { flex: 0 0 auto; width: 1rem; height: auto; filter: drop-shadow(0 0.08rem 0.16rem rgba(0,0,0,.45)); }
+.hud__rows { display: flex; flex-direction: column; gap: 0.08rem; }
+.hud__row {
+  display: grid; grid-template-columns: 1.15rem 0.48rem minmax(0,1fr) 0.82rem auto; align-items: center; gap: 0.22rem;
+  min-height: 1.8vh; padding: 0.04rem 0.16rem; border-radius: 6px; font-size: 0.64rem; line-height: 1.2;
+}
+.hud__row[hidden] { display: none; }
+.hud__row--red { background: rgba(254,44,85,.08); }
+.hud__row--blue { background: rgba(37,244,238,.08); }
+.hud__row--neutral { background: rgba(255,255,255,.04); }
+.hud__rank {
+  display: inline-flex; align-items: center; justify-content: center; width: 1.15rem; height: 1.15rem;
+  border-radius: 50%; color: rgba(255,255,255,.82); font-size: 0.62rem; font-weight: 900; font-variant-numeric: tabular-nums; text-align: center;
+}
+.hud__rank--gold { background: #f2b630; color: #2a1d17; text-shadow: none; box-shadow: 0 0 0.3rem rgba(242,182,48,.55); }
+.hud__rank--silver { background: #c9d1d9; color: #2a1d17; text-shadow: none; box-shadow: 0 0 0.3rem rgba(201,209,217,.45); }
+.hud__rank--bronze { background: #cd7f32; color: #2a1d17; text-shadow: none; box-shadow: 0 0 0.3rem rgba(205,127,50,.45); }
+.hud__dot { width: 0.46rem; height: 0.46rem; border-radius: 50%; background: rgba(255,255,255,.4); }
+.hud__row--red .hud__dot { background: #fe2c55; }
+.hud__row--blue .hud__dot { background: #25f4ee; }
+.hud__row--neutral .hud__dot { background: rgba(255,255,255,.45); }
+.hud__nick { min-width: 0; color: #fff; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hud__heart { width: 0.82rem; height: 0.82rem; flex-shrink: 0; color: #ff5c8a; filter: drop-shadow(0 0.05rem 0.12rem rgba(0,0,0,.5)); }
+.hud__heart path { fill: #ff5c8a; }
+.hud__pts { color: #ffe9a8; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+/* Nhật ký sự kiện góc dưới trái. */
+.hud__feed { position: absolute; left: 2%; bottom: 6.5%; width: 37%; display: flex; flex-direction: column; gap: 0.6vh; overflow: hidden; }
+.hud__feeditem {
+  display: flex; align-items: center; gap: 0.32rem; height: 2.8vh; padding: 0 0.42rem;
+  border-radius: 8px; border-left: 3px solid rgba(255,255,255,.35); background: rgba(10,14,28,.6);
+  box-shadow: 0 0.16rem 0.45rem rgba(0,0,0,.28); color: #fff; font-size: 0.68rem; font-weight: 600;
+  line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: hud-feed-in 0.24s ease-out both;
+}
+.hud__feeditem--red { border-left-color: #fe2c55; }
+.hud__feeditem--blue { border-left-color: #25f4ee; }
+.hud__feeditem--neutral { border-left-color: rgba(255,255,255,.35); }
+.hud__feedicon { flex: 0 0 auto; width: 2.2vw; height: 2.2vw; }
+.hud__feedtext { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes hud-feed-in {
+  from { opacity: 0; transform: translateX(-1rem); }
+  to { opacity: 1; transform: translateX(0); }
+}
+/* Gợi ý dưới đáy: viên thuốc viền vàng. */
+.hud__hint {
+  position: absolute; bottom: 1.2%; left: 50%; transform: translateX(-50%); max-width: 92%;
+  padding: 0.28rem 0.9rem; border-radius: 999px; border: 1px solid rgba(242,182,48,.75);
+  background: rgba(10,14,28,.62); box-shadow: 0 0.2rem 0.55rem rgba(0,0,0,.35);
+  color: rgba(255,255,255,.7); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* Banner thắng vòng: bảng vàng lớn giữa màn hình. */
+.hud__banner {
+  position: absolute; top: 38%; left: 50%; z-index: 5; width: 78%; transform: translateX(-50%);
+  padding: 0.9rem 0.8rem 0.75rem; border-radius: 16px; border: 3px solid #f2b630; background: rgba(10,14,28,.82); text-align: center;
+  box-shadow: 0 0.35rem 1.1rem rgba(0,0,0,.45), 0 0 1.1rem rgba(242,182,48,.3), inset 0 0 0.8rem rgba(242,182,48,.14);
+}
+.hud__banner--hidden { display: none; }
+.hud__banner--red { box-shadow: 0 0.35rem 1.1rem rgba(0,0,0,.45), 0 0 1.1rem rgba(254,44,85,.45), inset 0 0 0.8rem rgba(254,44,85,.15); }
+.hud__banner--blue { box-shadow: 0 0.35rem 1.1rem rgba(0,0,0,.45), 0 0 1.1rem rgba(37,244,238,.45), inset 0 0 0.8rem rgba(37,244,238,.15); }
+.hud__banner-crown { display: block; width: 3.4rem; height: auto; margin: -2rem auto 0.1rem; filter: drop-shadow(0 0.12rem 0.25rem rgba(0,0,0,.55)); }
+.hud__banner-title { color: #fff; font-size: 1.9rem; font-weight: 900; letter-spacing: 0.02em; line-height: 1.1; white-space: nowrap; }
+.hud__banner--red .hud__banner-title { color: #ff7a93; text-shadow: 0 0 0.8rem rgba(254,44,85,.85), 0 0.12rem 0.35rem rgba(0,0,0,.9); }
+.hud__banner--blue .hud__banner-title { color: #9ffcf8; text-shadow: 0 0 0.8rem rgba(37,244,238,.85), 0 0.12rem 0.35rem rgba(0,0,0,.9); }
+.hud__banner-sub { margin-top: 0.3rem; color: #ffe9a8; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.02em; }
+.hud__honor { position: absolute; top: 11%; left: 2%; right: 2%; display: flex; justify-content: space-between; pointer-events: none; }
+.hud__honor-col { width: 31%; background: rgba(10, 14, 28, .6); border: 2px solid #fe2c55; border-radius: 12px; padding: .8vh 1%; }
+.hud__honor-col--blue { border-color: #25f4ee; }
+.hud__honor-title { color: #fe2c55; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 1.15vh; font-weight: 700; }
+.hud__honor-col--blue .hud__honor-title { color: #25f4ee; }
+.hud__honor-title svg { position: static; width: 1.4vh; height: auto; margin-right: .3vh; transform: none; filter: none; vertical-align: middle; }
+.hud__honor-rows { display: flex; flex-direction: column; gap: .2vh; margin-top: .3vh; }
+.hud__donor { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "rank name coins" "rank tier coins"; column-gap: .6vh; row-gap: 0; align-items: center; min-width: 0; font-size: 1.35vh; }
+.hud__donor[hidden] { display: none; }
+.hud__donor-name { grid-area: name; font-weight: 700; font-size: 1.45vh; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; text-align: left; }
+.hud__donor-rank { grid-area: rank; flex: none; width: 1.8vh; height: 1.8vh; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 1.1vh; background: rgba(255, 255, 255, .12); }
+.hud__donor--king { color: #ffd966; background: rgba(255, 217, 102, .12); border-radius: 6px; padding: 0 .25vh; }
+.hud__donor-tier { grid-area: tier; font-size: 1.05vh; opacity: .75; white-space: nowrap; }
+.hud__donor-coins { grid-area: coins; justify-self: end; color: #ffd966; white-space: nowrap; }
+.hud__gem { width: 1.2vh; height: 1.2vh; vertical-align: middle; }
+.hud__donor--empty { display: block; opacity: .65; font-style: italic; font-size: 1.2vh; }
+
+.hud__race { position: absolute; top: 15%; left: 50%; transform: translateX(-50%); width: 34%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; pointer-events: none; }
+.hud__race-label { flex: 0 0 100%; color: #ffd966; font-size: 1.3vh; text-align: center; }
+.hud__race-bar { flex: 0 0 100%; display: flex; height: 1.4vh; border-radius: 999px; background: rgba(4, 8, 20, .75); border: 1px solid #ffd966; overflow: hidden; }
+.hud__race-red { background: linear-gradient(90deg, #fe2c55, #ff5c7a); transition: width .4s; }
+.hud__race-blue { background: linear-gradient(90deg, #25f4ee, #6ffaf5); transition: width .4s; }
+.hud__race-red-val { color: #fe2c55; font-size: 1.2vh; }
+.hud__race-blue-val { color: #25f4ee; font-size: 1.2vh; }
+
+.hud__card { position: absolute; left: 50%; top: 24%; transform: translateX(-50%); width: 74%; padding: 1.2vh 3%; border-radius: 16px; background: rgba(10, 14, 28, .82); border: 2px solid #ffd966; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.hud__card-icon { width: 3.2vh; height: auto; margin-bottom: .4vh; filter: drop-shadow(0 .1vh .2vh rgba(0, 0, 0, .5)); }
+.hud__card--red { border-left: 6px solid #fe2c55; }
+.hud__card--blue { border-left: 6px solid #25f4ee; }
+.hud__card-title { color: #fff; font-size: 2.6vh; font-weight: 700; }
+.hud__card-sub { color: #ffd966; font-size: 1.6vh; }
+.hud__card--king { background: rgba(50, 38, 12, .9); box-shadow: 0 0 18px rgba(255, 217, 102, .65); }
+.hud__card--hidden { display: none; }
+.hud__card--go { animation: hud-card-in .35s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes hud-card-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(-1.5vh) scale(.85); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+.hud__banner-mvp { color: #ffd966; font-size: 1.8vh; text-align: center; margin-top: .6vh; }
+.hud__banner-mvp:empty { display: none; }
+.hud__slow { display: inline-flex; align-items: center; gap: .4vh; margin-left: 1vh; padding: .1vh .8vh; border-radius: 999px; background: rgba(159,232,255,.18); border: 1px solid #9fe8ff; color: #9fe8ff; font-size: 1.15vh; font-weight: 700; }
+.hud__slow svg { width: 1.3vh; height: 1.3vh; }
+.hud__slow--hidden { display: none; }

@@ -1,0 +1,192 @@
+@import '../../../_shared/setup.css';
+
+.st-settings {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+  background-color: var(--su-page, #0c0e14);
+  color: var(--su-text, #f5f6fa);
+  color-scheme: dark;
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+}
+.st-settings * { box-sizing: border-box; }
+.st-settings [hidden] { display: none !important; }
+.st-settings .shell {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 34px 20px 64px;
+}
+.st-settings .eyebrow {
+  color: var(--su-muted, #a4adbf);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.st-settings h1 { margin: 10px 0 8px; font-size: 20px; font-weight: 800; line-height: 1.25; }
+.st-settings h2 { margin: 0 0 12px; }
+.st-settings .hint {
+  margin: 0 0 22px;
+  color: var(--su-muted, #a4adbf);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.st-settings .card { min-width: 0; margin-bottom: 16px; }
+.st-settings .section-note {
+  margin: 6px 0 14px;
+  color: var(--su-muted, #a4adbf);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.st-settings .rules { display: grid; gap: 12px; min-width: 0; }
+.st-settings .rule-row {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--su-input-line, #3c4353);
+  border-radius: 8px;
+  background-color: var(--su-input, #0f131c);
+}
+.st-settings .rule-head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr) auto;
+  gap: 10px;
+  align-items: end;
+  min-width: 0;
+}
+.st-settings .mode-fields { min-width: 0; }
+.st-settings .coin-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; min-width: 0; }
+.st-settings .field {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  color: var(--su-text, #f5f6fa);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.st-settings .field > span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--su-muted, #a4adbf);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.st-settings .skills { min-width: 0; margin: 12px 0 0; padding: 0; border: 0; }
+.st-settings .skills legend {
+  padding: 0;
+  margin-bottom: 8px;
+  color: var(--su-muted, #a4adbf);
+  font-size: 12px;
+  font-weight: 600;
+}
+.st-settings .skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 8px 10px;
+  min-width: 0;
+}
+.st-settings .skill-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  color: var(--su-text, #f5f6fa);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.st-settings .skill-check span { min-width: 0; overflow-wrap: anywhere; }
+.st-settings .toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  color: var(--su-text, #f5f6fa);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.st-settings .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; min-width: 0; }
+.st-settings .punch-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.st-settings .punch-wrap input[type='range'] { width: 100%; min-width: 0; }
+.st-settings .punch-wrap output {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--su-input-line, #3c4353);
+  border-radius: 8px;
+  background-color: var(--su-input, #0f131c);
+  color: var(--su-text, #f5f6fa);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.st-settings .actions, .st-settings .savebar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  min-width: 0;
+}
+.st-settings .status {
+  min-width: 0;
+  margin: 0;
+  color: var(--su-muted, #a4adbf);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.st-settings .status[data-tone='ok'] { color: var(--su-accent, #25f4ee); }
+.st-settings .status[data-tone='err'] { color: var(--su-danger, #ff8aa1); }
+.st-settings .error-list {
+  margin: 12px 0 0;
+  padding: 12px 16px 12px 32px;
+  border: 1px solid var(--su-danger, #ff8aa1);
+  border-radius: 8px;
+  background-color: var(--su-input, #0f131c);
+  color: var(--su-danger, #ff8aa1);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.st-settings .error-list li + li { margin-top: 4px; }
+.st-settings .st-close {
+  position: sticky;
+  top: 8px;
+  float: right;
+  z-index: 2;
+  height: 30px;
+  margin: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--su-input-line, #3c4353);
+  border-radius: 8px;
+  background-color: var(--su-btn, #1c202b);
+  color: var(--su-text, #f5f6fa);
+  font: 600 13px/1 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  cursor: pointer;
+}
+.st-settings .st-close:focus-visible { outline: 2px solid var(--su-accent, #25f4ee); outline-offset: 2px; }
+@media (max-width: 700px) {
+  .st-settings .rule-head { grid-template-columns: 1fr; }
+  .st-settings .coin-fields, .st-settings .fields { grid-template-columns: 1fr; }
+  .st-settings .shell { padding-top: 24px; }
+}

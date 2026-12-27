@@ -1,0 +1,50 @@
+# Bản cài không ký số nên SmartScreen có thể cảnh báo.
+appId: app.liveoverlay.desktop
+productName: Live Overlay
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**
+  - electron/**
+  - src/core/**
+  - package.json
+  - THIRD_PARTY_LICENSES.txt
+  - LICENSE
+  - CREDITS.md
+  - games/*/CREDITS.md
+  - build/icon.png
+
+asar: true
+
+# Game Đi bar là chương trình ngoài nên nằm cạnh app, không nằm trong asar.
+extraResources:
+  - from: external/bar
+    to: bar
+    filter:
+      - "**/*"
+# Được bật bởi scripts/dist.mjs khi package.json có "repoUrl".
+publish: null
+artifactName: Live-Overlay-Setup-${version}.exe
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Live Overlay
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  license: LICENSE
+  deleteAppDataOnUninstall: false
+  language: '1066'

@@ -1,0 +1,368 @@
+@import '../../../../_shared/setup.css';
+
+/* Trang cài đặt dùng bảng màu chung, phẳng, không hiệu ứng trang trí. */
+:root {
+  --bg: var(--su-page, #0c0e14);
+  --card: var(--su-panel, #141720);
+  --card-2: var(--su-group, #181d29);
+  --line: var(--su-group-line, #343b4b);
+  --text: var(--su-text, #f5f6fa);
+  --muted: var(--su-muted, #a4adbf);
+  --cyan: var(--su-accent, #25f4ee);
+  --red: var(--su-danger, #ff8aa1);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color-scheme: dark;
+}
+
+:where(.su-scope) .topbar {
+  background: var(--su-panel, #141720);
+  border-bottom: 1px solid var(--su-group-line, #343b4b);
+  backdrop-filter: none;
+}
+
+:where(.su-scope) .brand-sub {
+  color: var(--su-muted, #a4adbf);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+:where(.su-scope) .card {
+  background: var(--su-panel, #141720);
+  border: 1px solid var(--su-group-line, #343b4b);
+  border-radius: 14px;
+}
+
+:where(.su-scope) .card h2 {
+  color: var(--su-text, #f5f6fa);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+:where(.su-scope) .card h2 svg {
+  color: var(--su-accent, #25f4ee);
+}
+
+:where(.su-scope) .hint {
+  color: var(--su-muted, #a4adbf);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+:where(.su-scope) .note,
+:where(.su-scope) .conn-status {
+  background: var(--su-group, #181d29);
+  border: 1px solid var(--su-group-line, #343b4b);
+  border-radius: 10px;
+  color: var(--su-muted, #a4adbf);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+:where(.su-scope) .field label {
+  color: var(--su-text, #f5f6fa);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:where(.su-scope) .field .lab,
+:where(.su-scope) .param-item small,
+:where(.su-scope) .rule-head,
+:where(.su-scope) .rules-foot {
+  color: var(--su-muted, #a4adbf);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+:where(.su-scope) .switch {
+  color: var(--su-text, #f5f6fa);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:where(.su-scope) .vol-val {
+  color: var(--su-accent, #25f4ee);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:where(.su-scope) .btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--su-input-line, #3c4353);
+  border-radius: 8px;
+  background: var(--su-btn, #1c202b);
+  color: var(--su-text, #f5f6fa);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+:where(.su-scope) .btn:hover {
+  border-color: var(--su-accent, #25f4ee);
+  background: var(--su-btn, #1c202b);
+  color: var(--su-accent, #25f4ee);
+}
+
+:where(.su-scope) .btn.icon-only {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+
+:where(.su-scope) .btn.danger {
+  border-color: var(--su-input-line, #3c4353);
+  background: var(--su-btn, #1c202b);
+  color: var(--su-danger, #ff8aa1);
+}
+
+:where(.su-scope) .btn.danger:hover {
+  border-color: var(--su-danger, #ff8aa1);
+  background: var(--su-btn, #1c202b);
+  color: var(--su-danger, #ff8aa1);
+}
+
+:where(.su-scope) .btn.primary {
+  border-color: var(--su-accent, #25f4ee);
+  background: var(--su-accent, #25f4ee);
+  color: var(--su-accent-ink, #04201f);
+}
+
+:where(.su-scope) .btn.primary:hover {
+  border-color: var(--su-accent-hover, #6ff8f3);
+  background: var(--su-accent-hover, #6ff8f3);
+  color: var(--su-accent-ink, #04201f);
+  filter: none;
+}
+
+:where(.su-scope) input[type=text],
+:where(.su-scope) input[type=number],
+:where(.su-scope) input[type=search],
+:where(.su-scope) textarea,
+:where(.su-scope) select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--su-input-line, #3c4353);
+  border-radius: 8px;
+  background: var(--su-input, #0f131c);
+  color: var(--su-text, #f5f6fa);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+:where(.su-scope) input[type=text],
+:where(.su-scope) input[type=number],
+:where(.su-scope) input[type=search],
+:where(.su-scope) select {
+  height: 38px;
+}
+
+:where(.su-scope) textarea {
+  min-height: 38px;
+  height: auto;
+  padding-top: 9px;
+  padding-bottom: 9px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+:where(.su-scope) select {
+  appearance: base-select;
+  padding-right: 10px;
+  cursor: pointer;
+}
+
+:where(.su-scope) select::picker(select) {
+  appearance: base-select;
+  margin-block: 6px;
+  padding: 4px;
+  border: 1px solid #3c4353;
+  border-radius: 8px;
+  background: #1f232d;
+  color: var(--su-text, #f5f6fa);
+}
+
+:where(.su-scope) select option {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: var(--su-text, #f5f6fa);
+}
+
+:where(.su-scope) select option:hover {
+  background: #2c313d;
+}
+
+:where(.su-scope) input.invalid {
+  border-color: var(--su-danger, #ff8aa1);
+}
+
+:where(.su-scope) input[type=range] {
+  accent-color: var(--su-accent, #25f4ee);
+}
+
+:where(.su-scope) input[type=checkbox] {
+  appearance: none;
+  position: relative;
+  display: inline-block;
+  flex: 0 0 38px;
+  box-sizing: border-box;
+  width: 38px;
+  min-width: 38px;
+  max-width: 38px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #3c4353;
+  border-radius: 999px;
+  background: #414858;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+:where(.su-scope) input[type=checkbox]::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+:where(.su-scope) input[type=checkbox]:checked {
+  border-color: var(--su-accent, #25f4ee);
+  background: #12bdb8;
+}
+
+:where(.su-scope) input[type=checkbox]:checked::before {
+  left: 18px;
+}
+
+/* Công tắc riêng của settings.css vẫn ẩn input gốc; chỉ đổi màu track và núm. */
+:where(.su-scope) .switch input[type=checkbox] {
+  position: absolute;
+  flex: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+:where(.su-scope) .switch .track {
+  border: 1px solid #3c4353;
+  background: #414858;
+}
+
+:where(.su-scope) .switch .track::after {
+  top: 2px;
+  left: 2px;
+  background: #fff;
+}
+
+:where(.su-scope) .switch input:checked + .track {
+  border-color: var(--su-accent, #25f4ee);
+  background: #12bdb8;
+}
+
+:where(.su-scope) .switch input:checked + .track::after {
+  background: #fff;
+}
+
+:where(.su-scope) .segmented {
+  border-color: var(--su-input-line, #3c4353);
+  background: var(--su-btn, #1c202b);
+}
+
+:where(.su-scope) .seg-btn {
+  box-sizing: border-box;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-right: 1px solid var(--su-input-line, #3c4353);
+  background: var(--su-btn, #1c202b);
+  color: var(--su-text, #f5f6fa);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+:where(.su-scope) .seg-btn:hover {
+  background: var(--su-btn, #1c202b);
+  color: var(--su-accent, #25f4ee);
+}
+
+:where(.su-scope) .seg-btn.active {
+  border-color: var(--su-accent, #25f4ee);
+  background: var(--su-accent, #25f4ee);
+  color: var(--su-accent-ink, #04201f);
+}
+
+:where(.su-scope) .seg-custom {
+  color: var(--su-accent, #25f4ee);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:where(.su-scope) .toast {
+  border: 1px solid var(--su-accent, #25f4ee);
+  border-radius: 10px;
+  background: var(--su-panel, #141720);
+  color: var(--su-text, #f5f6fa);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:where(.su-scope) .toast.error {
+  border-color: var(--su-danger, #ff8aa1);
+  color: var(--su-danger, #ff8aa1);
+}
+
+:where(.su-scope) .btn:focus-visible,
+:where(.su-scope) input:focus-visible,
+:where(.su-scope) select:focus-visible,
+:where(.su-scope) textarea:focus-visible {
+  outline: 2px solid var(--su-accent, #25f4ee);
+  outline-offset: 2px;
+}
+
+:where(.su-scope) .seg-btn:focus-visible {
+  outline: 2px solid var(--su-accent, #25f4ee);
+  outline-offset: -2px;
+}
+
+:where(.su-scope) .btn:disabled,
+:where(.su-scope) input:disabled,
+:where(.su-scope) select:disabled,
+:where(.su-scope) textarea:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}

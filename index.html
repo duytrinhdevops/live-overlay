@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' ws://localhost:* http://localhost:*;"
+    />
+    <title>Live Overlay</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="launcher"></div>
+      <div id="game-host" hidden>
+        <button id="game-back" class="game-back" type="button" tabindex="-1" title="Quay lại (Esc)" aria-label="Quay lại">←</button>
+      </div>
+      <div id="hub-error" role="alert"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

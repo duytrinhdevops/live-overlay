@@ -1,0 +1,8 @@
+Model nhân vật & vũ khí: KayKit Character Pack (Adventures 1.0, Skeletons 1.0)
+Tác giả: Kay Lousberg (www.kaylousberg.com)
+Giấy phép: CC0 1.0 (public domain) - dùng thương mại được, không bắt buộc ghi công.
+Nguồn (commit cố định):
+  - Adventures 1.0: https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b73ba276876a19e8816ecdc5241817ab47
+  - Skeletons 1.0: https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/tree/15b62b9bad122f72926c10fb14d622c73819fa54
+Icon vũ khí HUD (public/icons/weapons/*.png): tạo bằng AI (model cx/gpt-6-sol-image qua 9Router) riêng cho dự án này.
+Đã xử lý bằng scripts/optimize-models.mjs (chỉ giữ hoạt ảnh cần dùng, prune/dedup/resample, gộp vũ khí thành .glb).

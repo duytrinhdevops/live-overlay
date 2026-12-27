@@ -1,0 +1,238 @@
+@import '../../../_shared/setup.css';
+
+.gs__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(12,14,20,.8);
+}
+
+.gs__backdrop--hidden { display: none; }
+
+.gs__panel {
+  position: relative;
+  box-sizing: border-box;
+  width: min(560px, 100% - 24px);
+  max-height: 90%;
+  min-width: 0;
+  padding: 18px;
+  overflow: auto;
+  border: 1px solid var(--su-group-line, #343b4b);
+  border-radius: 14px;
+  background: var(--su-panel, #141720);
+  color: var(--su-text, #f5f6fa);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+}
+
+.gs__title {
+  margin: 0 0 10px;
+  padding-right: 36px;
+  color: var(--su-text, #f5f6fa);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.gs__hint {
+  margin: 0 0 12px;
+  color: var(--su-muted, #a4adbf);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.gs__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gs__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 150px) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--su-group-line, #343b4b);
+  border-radius: 10px;
+  background: var(--su-group, #181d29);
+}
+
+.gs__gift {
+  display: block;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  overflow: hidden;
+  border: 1px solid var(--su-input-line, #3c4353);
+  border-radius: 8px;
+  background: var(--su-btn, #1c202b);
+  color: var(--su-text, #f5f6fa);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 36px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gs__arrow {
+  flex: 0 0 auto;
+  color: var(--su-muted, #a4adbf);
+}
+
+.gs__action {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 8px 0 10px;
+  border: 1px solid var(--su-input-line, #3c4353);
+  border-radius: 8px;
+  background: var(--su-input, #0f131c);
+  color: var(--su-text, #f5f6fa);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gs__row--dup .gs__gift {
+  border-color: var(--su-danger, #ff8aa1);
+}
+
+.gs__warn {
+  grid-column: 1 / -1;
+  color: var(--su-danger, #ff8aa1);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.gs__picker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 240px;
+  margin: 8px 0;
+  padding: 8px;
+  overflow: auto;
+  border: 1px solid var(--su-group-line, #343b4b);
+  border-radius: 10px;
+  background: var(--su-group, #181d29);
+}
+
+.gs__picker--hidden { display: none; }
+
+.gs__search {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--su-input-line, #3c4353);
+  border-radius: 8px;
+  background: var(--su-input, #0f131c);
+  color: var(--su-text, #f5f6fa);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gs__results {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gs__result {
+  justify-content: flex-start;
+  width: 100%;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--su-text, #f5f6fa);
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gs__result:hover { background: #2c313d; }
+
+.gs__result--popular {
+  border-left: 1px solid var(--su-accent, #25f4ee);
+}
+
+.gs__add,
+.gs__del,
+.gs__defaults,
+.gs__save,
+.gs__cancel,
+.gs__x {
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gs__add { margin-top: 10px; }
+.gs__del { color: var(--su-danger, #ff8aa1); }
+.gs__save { min-width: 72px; }
+.gs__save--dirty { border-color: var(--su-accent-hover, #6ff8f3); }
+
+.gs__x {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+
+.gs__fallback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.gs__fallback label {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: var(--su-text, #f5f6fa);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.gs__fallback-input {
+  flex: 0 0 auto;
+}
+
+.gs__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.gs__status {
+  min-height: 16px;
+  margin-top: 8px;
+  color: var(--su-muted, #a4adbf);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}

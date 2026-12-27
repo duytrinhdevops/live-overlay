@@ -1,0 +1,82 @@
+/* Khung cập nhật gọn trong cột trái của launcher. */
+.up {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 200px;
+  padding: 12px;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.08));
+  border-radius: 8px;
+  background: var(--card, #121922);
+  color: var(--text, #eef3f8);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.up--hidden {
+  display: none;
+}
+
+.up--attention {
+  border-color: var(--accent, #01d4e5);
+  box-shadow: 0 0 0 1px rgba(1, 212, 229, 0.35), 0 6px 18px rgba(1, 212, 229, 0.18);
+}
+
+.up__text {
+  margin: 0 0 8px;
+  color: var(--muted, #8d9bac);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.up__text:empty {
+  display: none;
+}
+
+.up__bar {
+  display: none;
+  height: 6px;
+  margin: 0 0 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.up__bar--on {
+  display: block;
+}
+
+.up__fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #01d4e5, #38e1ee);
+  transition: width 0.2s ease;
+}
+
+.up__btn {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid rgba(1, 212, 229, 0.45);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent, #01d4e5);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.up__btn:hover:not(:disabled) {
+  background: var(--accent, #01d4e5);
+  color: var(--accent-ink, #04191d);
+}
+
+.up__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.up__btn:focus-visible {
+  outline: 2px solid var(--accent, #01d4e5);
+  outline-offset: 2px;
+}

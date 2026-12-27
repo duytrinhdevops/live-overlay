@@ -1,0 +1,46 @@
+.nt-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+.nt-tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 0.15em 0.55em;
+  border-radius: 999px;
+  font: 700 1.5vh/1.2 system-ui;
+  color: #fff;
+  background: rgba(10, 14, 28, .62);
+  border: 0.15vh solid;
+  white-space: nowrap;
+  text-shadow: 0 0.1vh 0.3vh #000;
+}
+.nt-tag--red { border-color: #fe2c55; }
+.nt-tag--blue { border-color: #25f4ee; }
+
+.nt-pop {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: none;
+  text-align: center;
+  font-weight: 800;
+  text-shadow: 0 0.15vh 0.4vh #000;
+}
+.nt-pop--go {
+  display: block;
+  animation: nt-float 1.25s ease-out forwards;
+}
+.nt-pop--red { color: #ff6f8c; }
+.nt-pop--blue { color: #6ffaf5; }
+.nt-pop__nick {
+  display: block;
+  font-size: 1.3vh;
+  opacity: .9;
+}
+.nt-pop__text {
+  display: block;
+  font-size: 2.6vh;
+}
+
+@keyframes nt-float {
+  0% { opacity: 0; transform: translate(-50%, -60%) scale(.6); }
+  15% { opacity: 1; transform: translate(-50%, -110%) scale(1.15); }
+  100% { opacity: 0; transform: translate(-50%, -260%) scale(1); }
+}
